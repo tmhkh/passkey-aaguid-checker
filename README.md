@@ -21,14 +21,11 @@ passkey-aaguid-checker/
 - **認証**: AWS Cognito (Passkey/Email/Password)
 - **AAGUIDデータ**: GitHub公開リポジトリから取得
 
-```text
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│  AWS Amplify    │────▶│  AWS Cognito    │     │    GitHub       │
-│  (静的サイト)   │     │  (認証)         │     │  (AAGUIDデータ) │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
+```mermaid
+flowchart LR
+ Frontend["AWS Amplify\n(静的サイト)"] -->|認証| Cognito["AWS Cognito\n(認証)"]
+ Frontend -.->|AAGUIDデータ取得| GitHub["GitHub\n(AAGUIDデータ)"]
 ```
-
-**💰 月額コスト: $0〜1** （バックエンドなしで大幅削減）
 
 ## 🚀 クイックスタート
 
@@ -91,7 +88,3 @@ VS Code でプロジェクトを開くと、以下のタスクが使用可能で
 - 環境変数ファイル（`.env`）はGit管理対象外です
 - Cognito Public Client を使用（クライアントシークレット不要）
 - PKCE により認証コードフローを保護
-
-## 📄 ライセンス
-
-MIT
